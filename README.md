@@ -1,19 +1,21 @@
 # Basalt ROS2
 
-本项目是 [Basalt](https://github.com/VladyslavUsenko/basalt) 的 ROS2 Humble 移植版本。
+[English](README.md) | [中文](README.zh-CN.md)
 
-未修改 Basalt 原生的 VIO/VO 算法、标定方法、优化流程和建图框架，仅完成构建系统、依赖和数据输入层的 ROS2 适配。
+This repository is a ROS 2 Humble port of [Basalt](https://github.com/VladyslavUsenko/basalt).
 
-## 主要修改
+The original VIO/VO algorithms, calibration methods, optimization pipeline, and mapping framework remain unchanged. The port is limited to the build system, dependencies, and ROS 2 data input.
 
-- 增加 `ament_cmake`、`colcon` 和 `ros2 run` 支持。
-- 将 ROS1 bag 输入替换为 ROS2 `rosbag2`。
-- 支持 SQLite3（DB3）和 MCAP 数据包。
-- 使用 ROS2 官方 `sensor_msgs`、`geometry_msgs`，不依赖自定义消息。
-- 支持灰度 `Image`、`CompressedImage`、IMU 和可选位姿真值输入。
-- 优先使用 Ubuntu/ROS2 APT 依赖；缺失的 `opengv`、`basalt-headers` 保留源码构建。
-- 更新 ROS2 使用文档、校准脚本和 DB3/MCAP 回归测试。
+## Changes
 
-当前版本面向离线 ROS2 数据包 VIO，不包含通用的实时 ROS2 相机/IMU Topic wrapper。
+- Added `ament_cmake`, `colcon`, and `ros2 run` support.
+- Replaced ROS 1 bag input with ROS 2 `rosbag2`.
+- Added SQLite3 (DB3) and MCAP bag support.
+- Uses standard ROS 2 `sensor_msgs` and `geometry_msgs` messages only.
+- Supports grayscale `Image`, `CompressedImage`, IMU, and optional ground-truth pose input.
+- Prefers Ubuntu/ROS 2 APT dependencies; `opengv` and `basalt-headers` are built from source when unavailable.
+- Updated ROS 2 usage documentation, calibration scripts, and DB3/MCAP regression tests.
 
-许可证沿用原项目 BSD-3-Clause。
+This version targets offline VIO from ROS 2 bags. It does not provide a general-purpose live ROS 2 camera/IMU topic wrapper.
+
+Licensed under the original BSD-3-Clause license.
