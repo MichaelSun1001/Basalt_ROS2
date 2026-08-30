@@ -1,0 +1,27 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# Find dependencies
+find_dependency(Eigen3 3.4 CONFIG REQUIRED)
+find_dependency(Sophus CONFIG REQUIRED)
+find_dependency(cereal CONFIG REQUIRED)
+
+# Work around the invalid /include path exported by Ubuntu 22.04's
+# libcereal-dev package.  Keep installed consumers on the same system cereal
+# target used to build basalt-headers.
+get_target_property(_basalt_headers_cereal_include_dirs
+  cereal::cereal INTERFACE_INCLUDE_DIRECTORIES)
+if("/include" IN_LIST _basalt_headers_cereal_include_dirs
+   AND EXISTS "/usr/include/cereal/cereal.hpp")
+  list(REMOVE_ITEM _basalt_headers_cereal_include_dirs "/include")
+  list(APPEND _basalt_headers_cereal_include_dirs "/usr/include")
+  set_target_properties(cereal::cereal PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${_basalt_headers_cereal_include_dirs}")
+endif()
+unset(_basalt_headers_cereal_include_dirs)
+
+# Include targets file
+include("${CMAKE_CURRENT_LIST_DIR}/basalt-headers-targets.cmake")
+
+check_required_components(basalt-headers)

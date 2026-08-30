@@ -1,0 +1,55 @@
+# Workspace-local build and installation products
+/build/
+/install/
+/log/
+
+# CMake, Ninja, CTest, and compiler outputs
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/CTestTestfile.cmake
+**/Testing/
+**/compile_commands.json
+**/.ninja_deps
+**/.ninja_log
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# Python caches and environments
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.user
+*.swp
+*~
+.DS_Store
+
+# Local datasets and generated Basalt results
+*.bag
+*.db3
+*.mcap
+/stats_*.json
+/trajectory.txt
+/trajectory.csv
+/trajectory_kitti.txt
+/groundtruth.txt
+/groundtruth.csv
+/calib_eval_results/
+
+# Optional vcpkg working directories (the vcpkg source tree is retained)
+/src/basalt/src/thirdparty/vcpkg/buildtrees/
+/src/basalt/src/thirdparty/vcpkg/downloads/
+/src/basalt/src/thirdparty/vcpkg/installed/
+/src/basalt/src/thirdparty/vcpkg/packages/
